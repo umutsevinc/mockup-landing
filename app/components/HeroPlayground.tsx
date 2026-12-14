@@ -7,6 +7,7 @@ import {FeatherFloat} from './FeatherRunner'
 import type {Device, Mockup} from '@/lib/mockup-types'
 import {PLAYGROUND_DEVICES, defaultFinishColor, deviceFinishColors} from '@/lib/playground-devices'
 import {useInView} from '@/lib/useInView'
+import {BACKEND_URL} from '@/lib/backend'
 
 /** Mascotte de chargement — la plume Mockiosa qui lévite, seule,
  *  pendant que le GLB du device charge (fade entre les mockups). */
@@ -51,7 +52,7 @@ const OPT_TIP =
 const OPT_TIP_BELOW =
 	'pointer-events-none absolute top-full left-1/2 -translate-x-1/2 translate-y-1 mt-2 z-40 whitespace-nowrap rounded-lg bg-black/90 border border-white/[0.1] px-2.5 py-1.5 text-[11px] font-medium text-white shadow-lg opacity-0 transition-all duration-150 group-hover:opacity-100 group-hover:translate-y-0'
 
-const DEMO_UPLOAD_FN = 'https://slfsatozvrdsbozzqgcx.supabase.co/functions/v1/demo-upload-url'
+const DEMO_UPLOAD_FN = `${BACKEND_URL}/functions/v1/demo-upload-url`
 // 20 Mo max (image ET vidéo) — protège le quota Cloudflare R2.
 const MAX_UPLOAD_BYTES = 20 * 1024 * 1024
 
@@ -181,7 +182,7 @@ export default function HeroPlayground({teaser = false}: {teaser?: boolean} = {}
 		if (!/^https?:\/\//i.test(u)) u = `https://${u}`
 		setSiteCapturing(true)
 		try {
-			const res = await fetch('https://slfsatozvrdsbozzqgcx.supabase.co/functions/v1/capture-website', {
+			const res = await fetch(`${BACKEND_URL}/functions/v1/capture-website`, {
 				method: 'POST',
 				headers: {'Content-Type': 'application/json'},
 				body: JSON.stringify({url: u, check: true}),
